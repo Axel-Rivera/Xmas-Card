@@ -23,6 +23,20 @@ body {
   image-rendering: pixelated;
   z-index: -1;
 }
+/* Mi dibujo, parado en la nieve */
+.mi-dibujo {
+  position: fixed;
+  left: 20%;
+  bottom: 24px;
+  height: 120px;
+  z-index: -1;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .mi-dibujo { left: 6px; bottom: 8px; height: 84px; }
+}
+
 main {
   min-height: 100vh;
   display: flex;
@@ -153,6 +167,9 @@ button:active { transform: translateY(2px); }
   scrollbar-color: #9c7440 transparent;
 }
 #texto { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.5rem; line-height: 1.25; }
+/* Mi caracol, sobre el pergamino */
+.caracol { display: block; width: 130px; margin: 0 auto -4px; image-rendering: pixelated; }
+
 @keyframes aparecer { from { opacity: 0; transform: translateY(30px); } }
 
 @media (prefers-reduced-motion: reduce) {
