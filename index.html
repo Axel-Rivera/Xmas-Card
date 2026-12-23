@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartas de Navidad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <button id="musica" class="musica" type="button" aria-pressed="false">♪ Música: no</button>
+
+  <main>
+    <!-- Inicio -->
+    <section id="inicio" class="panel">
+      <h1>Cartas de Navidad</h1>
+      <button type="button" data-ir="crear">Crear carta</button>
+      <button type="button" data-ir="leer" class="secundario">Leer carta</button>
+    </section>
+
+    <!-- Crear -->
+    <section id="crear" class="panel" hidden>
+      <h2>Crear carta</h2>
+      <form id="formCrear">
+        <label for="nombre">¿Para quién es? (nombre o apodo)</label>
+        <input id="nombre" maxlength="12" autocomplete="off" required>
+        <label for="mensaje">Tu mensaje</label>
+        <textarea id="mensaje" rows="7" maxlength="1500" required></textarea>
+        <p id="errorCrear" class="error" role="alert"></p>
+        <button type="submit">Generar link</button>
+      </form>
+      <div id="resultado" hidden>
+        <label for="link">Comparte este link</label>
+        <input id="link" readonly>
+        <button type="button" id="copiar">Copiar link</button>
+      </div>
+      <button type="button" data-ir="inicio" class="volver">Volver</button>
+    </section>
+
+    <!-- Leer -->
+    <section id="leer" class="panel" hidden>
+      <h2>Leer carta</h2>
+      <form id="formLeer">
+        <label for="pegar">Pega el link de tu carta</label>
+        <input id="pegar" autocomplete="off" required>
+        <p id="errorLeer" class="error" role="alert"></p>
+        <button type="submit">Abrir</button>
+      </form>
+      <button type="button" data-ir="inicio" class="volver">Volver</button>
+    </section>
+
+    <!-- Contraseña -->
+    <section id="clave" class="panel" hidden>
+      <h2>Una carta para <span id="destinatario"></span></h2>
+      <p>Escribe tu nombre (el de arriba) para abrirla</p>
+      <div id="casillas" class="casillas"></div>
+      <p id="errorClave" class="error" role="alert"></p>
+    </section>
+
+    <!-- Carta -->
+    <section id="carta" class="panel" hidden>
+      <div id="sobre" class="sobre" aria-hidden="true">
+        <div class="solapa"></div>
+        <div class="sello">★</div>
+      </div>
+      <article id="papel" class="papel" hidden>
+        <p id="texto"></p>
+      </article>
+      <button type="button" data-ir="inicio" class="volver">Ir al inicio</button>
+    </section>
+  </main>
+
+  <script src="nieve.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
