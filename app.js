@@ -129,6 +129,34 @@ function comprobar(cajas) {
   }
 }
 
+/* Sonido de "cofre abierto" (melodía original) */
+let efectos = null;
+function prepararSonido() {
+  efectos = efectos || new AudioContext();
+  efectos.resume();
+}
+// El navegador solo permite audio después de tocar o teclear algo
+document.addEventListener("pointerdown", prepararSonido);
+document.addEventListener("keydown", prepararSonido);
+
+function sonarCofre() {
+  prepararSonido();
+  const inicio = efectos.currentTime + 0.5; // suena al abrirse el sobre
+  // [frecuencia, momento, duración]
+  [[523, 0, .12], [659, .12, .12], [784, .24, .12], [1047, .36, .12],
+   [988, .54, .14], [1175, .68, .14], [1568, .82, .7]].forEach(([f, cuando, dura]) => {
+    const osc = efectos.createOscillator();
+    const vol = efectos.createGain();
+    osc.type = "square"; // timbre de videojuego de 8 bits
+    osc.frequency.value = f;
+    vol.gain.setValueAtTime(0.05, inicio + cuando);
+    vol.gain.exponentialRampToValueAtTime(0.001, inicio + cuando + dura);
+    osc.connect(vol).connect(efectos.destination);
+    osc.start(inicio + cuando);
+    osc.stop(inicio + cuando + dura);
+  });
+}
+
 /* Sobre y carta */
 let esperas = [];
 function abrirSobre() {
@@ -138,6 +166,7 @@ function abrirSobre() {
   $("sobre").hidden = false;
   $("sobre").classList.remove("abierto");
   mostrar("carta");
+  sonarCofre();
   esperas = [
     setTimeout(() => $("sobre").classList.add("abierto"), 500),
     setTimeout(() => {
